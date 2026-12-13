@@ -1,0 +1,1037 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="قصر المندي - ملوك المندي والمشويات المصرية الأصيلة. اطلب بالوزن والجرام بداية من 1/8 كيلو (125 جرام) مع تتبع طلبك لحظة بلحظة." />
+  <title>قصر المندي | ملوك المندي والمشويات المصرية الأصيلة</title>
+
+  <!-- Arabic Google Fonts: Cairo & Tajawal -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800;900&family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS Play CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            primary: '#6B141A',
+            'primary-dark': '#4E0D12',
+            gold: '#C59B38',
+            'gold-hover': '#B0872A',
+            cream: '#FAF6F0',
+            charcoal: '#221A17',
+            muted: '#6E625D'
+          },
+          fontFamily: {
+            cairo: ['Cairo', 'sans-serif'],
+            tajawal: ['Tajawal', 'sans-serif']
+          },
+          boxShadow: {
+            royal: '0 14px 36px -10px rgba(107, 20, 26, 0.18)',
+            gold: '0 10px 24px -6px rgba(197, 155, 56, 0.4)'
+          }
+        }
+      }
+    };
+  </script>
+
+  <!-- Lucide Icons -->
+  <script src="https://unpkg.com/lucide@latest"></script>
+
+  <!-- Custom Styles -->
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body class="arabesque-bg text-charcoal font-cairo antialiased selection:bg-gold selection:text-charcoal">
+
+  <!-- Early Image Fallback Handler (ensures inline onerror always works immediately) -->
+  <script>
+    window.handleImageError = function (img) {
+      if (!img || img.dataset.fallbackApplied === 'true') return;
+      img.dataset.fallbackApplied = 'true';
+
+      const dishName = img.getAttribute('data-dish-name') || img.getAttribute('alt') || 'قصر المندي';
+      const subLabel = img.getAttribute('data-fallback-sub') || 'طازج على الفحم • قصر المندي';
+      const wrapperClass = img.className || 'w-full h-full';
+
+      const placeholder = document.createElement('div');
+      placeholder.className = `${wrapperClass} brand-image-fallback`;
+      placeholder.setAttribute('role', 'img');
+      placeholder.setAttribute('aria-label', dishName);
+
+      placeholder.innerHTML = `
+        <div class="relative z-10 flex flex-col items-center justify-center gap-2 px-3">
+          <div class="w-14 h-14 rounded-full bg-gold/15 border border-gold/50 flex items-center justify-center shadow-inner">
+            <svg class="w-8 h-8 text-gold" viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+              <path d="M24 5L26.2 9.5H21.8L24 5Z" fill="currentColor"/>
+              <path d="M24 10C15.5 10 10 16.5 10 24H38C38 16.5 32.5 10 24 10Z" stroke="currentColor" stroke-width="2.2" fill="currentColor" fill-opacity="0.18"/>
+              <path d="M7 24H41V29H7V24Z" stroke="currentColor" stroke-width="2" rx="1"/>
+              <path d="M10 29V40M19 29V40M29 29V40M38 29V40M6 40H42" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/>
+            </svg>
+          </div>
+          <p class="font-extrabold text-sm sm:text-base text-cream leading-snug line-clamp-2">${dishName}</p>
+          <span class="text-[11px] font-bold text-gold bg-black/25 px-2.5 py-0.5 rounded-full border border-gold/30">${subLabel}</span>
+        </div>
+      `;
+
+      if (img.parentNode) {
+        img.parentNode.replaceChild(placeholder, img);
+      }
+    };
+  </script>
+
+  <!-- ==================== 1. STICKY RTL NAVBAR ==================== -->
+  <header class="sticky top-0 z-40 bg-primary text-white shadow-lg border-b border-gold/30 backdrop-blur-md">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex items-center justify-between h-20 gap-3">
+
+        <!-- Brand Logo -->
+        <a href="#hero" class="flex items-center gap-3 shrink-0 group">
+          <div class="w-11 h-11 rounded-xl bg-primary-dark border border-gold/50 flex items-center justify-center shadow-md group-hover:border-gold transition-colors">
+            <!-- Gold Palace-Dome SVG Logo -->
+            <svg class="w-7 h-7 text-gold" viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+              <path d="M24 4L26.5 9H21.5L24 4Z" fill="currentColor" />
+              <circle cx="24" cy="10.5" r="1.8" fill="currentColor" />
+              <path d="M24 12C15 12 9.5 18.2 9.5 25.5H38.5C38.5 18.2 33 12 24 12Z" fill="currentColor" fill-opacity="0.22" stroke="currentColor" stroke-width="2.2" />
+              <rect x="6.5" y="25.5" width="35" height="4.5" rx="1.5" stroke="currentColor" stroke-width="2" />
+              <path d="M10.5 30V41M17.5 30V41M24 30V41M30.5 30V41M37.5 30V41" stroke="currentColor" stroke-width="2" stroke-linecap="round" />
+              <path d="M5.5 41.5H42.5" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" />
+            </svg>
+          </div>
+          <div>
+            <span class="block text-xl sm:text-2xl font-black tracking-tight text-white leading-none">قصر المندي</span>
+            <span class="block text-[11px] font-semibold text-gold mt-1">ملوك المندي والمشويات</span>
+          </div>
+        </a>
+
+        <!-- Desktop Navigation Links -->
+        <nav class="hidden xl:flex items-center gap-6 text-sm font-bold" aria-label="التنقل الرئيسي">
+          <a href="#hero" class="text-white/90 hover:text-gold transition-colors py-1">الرئيسية</a>
+          <a href="#order-by-weight" class="text-white/90 hover:text-gold transition-colors py-1">الطلب بالوزن والجرام</a>
+          <a href="#menu-grid" class="text-white/90 hover:text-gold transition-colors py-1">منيو المشويات</a>
+          <a href="#live-tracker" class="text-white/90 hover:text-gold transition-colors py-1">تتبع الطلب لحظة بلحظة</a>
+          <a href="#branches-offers" class="text-white/90 hover:text-gold transition-colors py-1">الفروع والعروض</a>
+        </nav>
+
+        <!-- Actions: Hotline, Cart, Auth, Order Now, Mobile Toggle -->
+        <div class="flex items-center gap-2 sm:gap-3">
+          <!-- Hotline -->
+          <a href="tel:19000" class="hidden md:inline-flex items-center gap-1.5 bg-primary-dark/90 hover:bg-primary-dark border border-gold/40 text-gold px-3 py-2 rounded-xl text-xs font-extrabold transition-colors" title="الخط الساخن">
+            <i data-lucide="phone-call" class="w-4 h-4"></i>
+            <span dir="ltr">19XXX</span>
+          </a>
+
+          <!-- Auth / Account Button -->
+          <button id="auth-nav-btn" type="button" class="hidden sm:inline-flex items-center gap-2 bg-white/10 hover:bg-white/20 border border-white/20 text-white px-3.5 py-2 rounded-xl text-xs sm:text-sm font-bold transition-all">
+            <i data-lucide="user-round" class="w-4 h-4 text-gold"></i>
+            <span id="auth-nav-label">تسجيل الدخول / حسابي</span>
+          </button>
+
+          <!-- Cart Button with Live Badge -->
+          <button id="open-cart-btn" type="button" class="relative inline-flex items-center justify-center bg-primary-dark hover:bg-black/30 border border-gold/45 text-white p-2.5 rounded-xl transition-all" aria-label="فتح سلة الطلبات">
+            <i data-lucide="shopping-bag" class="w-5 h-5 text-gold"></i>
+            <span id="cart-badge" class="absolute -top-2 -left-2 min-w-[22px] h-[22px] px-1 rounded-full bg-gold text-charcoal text-xs font-black flex items-center justify-center shadow">0</span>
+          </button>
+
+          <!-- Gold CTA -->
+          <a href="#order-by-weight" class="hidden lg:inline-flex items-center gap-1.5 bg-gold hover:bg-gold-hover text-charcoal font-extrabold text-sm px-4 py-2.5 rounded-xl shadow-gold transition-all">
+            <span>اطلب الآن</span>
+            <i data-lucide="arrow-left" class="w-4 h-4"></i>
+          </a>
+
+          <!-- Mobile Hamburger Menu -->
+          <button id="mobile-menu-btn" type="button" class="xl:hidden inline-flex items-center justify-center p-2.5 rounded-xl bg-white/10 hover:bg-white/20 text-white transition-colors" aria-label="فتح القائمة" aria-expanded="false">
+            <i data-lucide="menu" class="w-6 h-6"></i>
+          </button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- Mobile Drawer Navigation -->
+  <div id="mobile-drawer-backdrop" class="fixed inset-0 bg-black/60 backdrop-blur-xs z-50 hidden opacity-0 transition-opacity duration-200" aria-hidden="true"></div>
+  <aside id="mobile-drawer" class="mobile-drawer-panel mobile-drawer-closed fixed top-0 right-0 h-full w-80 max-w-[85vw] bg-primary text-white z-50 shadow-2xl flex flex-col border-l border-gold/30" aria-label="قائمة الجوال" aria-hidden="true">
+    <div class="flex items-center justify-between p-5 border-b border-gold/25">
+      <div class="flex items-center gap-2.5">
+        <div class="w-9 h-9 rounded-lg bg-primary-dark border border-gold/50 flex items-center justify-center">
+          <svg class="w-5 h-5 text-gold" viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+            <path d="M24 10C15 10 9.5 16.5 9.5 24H38.5C38.5 16.5 33 10 24 10Z" fill="currentColor" fill-opacity="0.25" stroke="currentColor" stroke-width="2.4" />
+            <path d="M6.5 24H41.5V29H6.5V24Z" stroke="currentColor" stroke-width="2" />
+            <path d="M10 29V40M19 29V40M29 29V40M38 29V40M6 40H42" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" />
+          </svg>
+        </div>
+        <span class="font-black text-lg">قصر المندي</span>
+      </div>
+      <button id="close-mobile-menu-btn" type="button" class="p-2 rounded-lg bg-white/10 hover:bg-white/20 text-white" aria-label="إغلاق القائمة">
+        <i data-lucide="x" class="w-5 h-5"></i>
+      </button>
+    </div>
+
+    <div class="p-5 flex-1 overflow-y-auto space-y-2">
+      <a href="#hero" class="mobile-nav-link flex items-center gap-3 px-4 py-3 rounded-xl hover:bg-white/10 font-bold transition-colors">
+        <i data-lucide="home" class="w-5 h-5 text-gold"></i>
+        <span>الرئيسية</span>
+      </a>
+      <a href="#order-by-weight" class="mobile-nav-link flex items-center gap-3 px-4 py-3 rounded-xl hover:bg-white/10 font-bold transition-colors">
+        <i data-lucide="scale" class="w-5 h-5 text-gold"></i>
+        <span>الطلب بالوزن والجرام</span>
+      </a>
+      <a href="#menu-grid" class="mobile-nav-link flex items-center gap-3 px-4 py-3 rounded-xl hover:bg-white/10 font-bold transition-colors">
+        <i data-lucide="flame" class="w-5 h-5 text-gold"></i>
+        <span>منيو المشويات</span>
+      </a>
+      <a href="#live-tracker" class="mobile-nav-link flex items-center gap-3 px-4 py-3 rounded-xl hover:bg-white/10 font-bold transition-colors">
+        <i data-lucide="map-pin" class="w-5 h-5 text-gold"></i>
+        <span>تتبع الطلب لحظة بلحظة</span>
+      </a>
+      <a href="#branches-offers" class="mobile-nav-link flex items-center gap-3 px-4 py-3 rounded-xl hover:bg-white/10 font-bold transition-colors">
+        <i data-lucide="store" class="w-5 h-5 text-gold"></i>
+        <span>الفروع والعروض</span>
+      </a>
+
+      <div class="pt-4 mt-4 border-t border-gold/25 space-y-3">
+        <button id="mobile-auth-btn" type="button" class="w-full flex items-center justify-center gap-2 bg-white/10 hover:bg-white/20 border border-white/25 text-white px-4 py-3 rounded-xl font-bold text-sm">
+          <i data-lucide="user-round" class="w-4 h-4 text-gold"></i>
+          <span id="mobile-auth-label">تسجيل الدخول / حسابي</span>
+        </button>
+        <a href="#order-by-weight" class="mobile-nav-link w-full flex items-center justify-center gap-2 bg-gold hover:bg-gold-hover text-charcoal px-4 py-3 rounded-xl font-extrabold text-sm shadow-gold">
+          <span>اطلب الآن</span>
+          <i data-lucide="arrow-left" class="w-4 h-4"></i>
+        </a>
+        <div class="flex items-center justify-center gap-2 text-gold font-extrabold text-sm pt-2">
+          <i data-lucide="phone-call" class="w-4 h-4"></i>
+          <span>الخط الساخن: <span dir="ltr">19XXX</span></span>
+        </div>
+      </div>
+    </div>
+  </aside>
+
+  <main>
+    <!-- ==================== 2. SPLIT RTL HERO SECTION ==================== -->
+    <section id="hero" class="relative overflow-hidden py-12 sm:py-16 lg:py-20">
+      <!-- Soft radial glow accents -->
+      <div class="pointer-events-none absolute -top-24 -right-24 w-96 h-96 rounded-full bg-gold/10 blur-3xl"></div>
+      <div class="pointer-events-none absolute -bottom-24 -left-24 w-96 h-96 rounded-full bg-primary/10 blur-3xl"></div>
+
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
+
+          <!-- Right Column (First in RTL) -->
+          <div class="lg:col-span-6 space-y-6 text-right">
+            <div class="inline-flex items-center gap-2 bg-gold/20 border border-gold/50 text-charcoal px-4 py-1.5 rounded-full text-xs sm:text-sm font-extrabold shadow-xs">
+              <i data-lucide="crown" class="w-4 h-4 text-primary"></i>
+              <span>ملوك المندي والمشويات المصرية الأصيلة</span>
+            </div>
+
+            <h1 class="text-3xl sm:text-4xl lg:text-5xl font-black text-charcoal leading-[1.22]">
+              قصر المندي -
+              <span class="text-primary block sm:inline">ملوك المندي والمشويات</span>
+            </h1>
+
+            <p class="font-tajawal text-base sm:text-lg text-muted leading-relaxed max-w-2xl">
+              اختبر مذاق اللحوم البلدي الطازجة والمندي المدفون على أصوله والمشويات على الفحم البلدي.
+              اطلب بالوزن والجرام بدقة الميزان الرقمي بداية من <strong class="text-primary font-extrabold">1/8 كيلو (125 جرام)</strong> وبزيادة كل 25 جرام، وتابع طلبك لحظة بلحظة من الشواية لباب بيتك.
+            </p>
+
+            <!-- Hero CTAs -->
+            <div class="flex flex-wrap items-center gap-3 sm:gap-4 pt-2">
+              <a href="#order-by-weight" class="inline-flex items-center justify-center gap-2.5 bg-gold hover:bg-gold-hover text-charcoal font-black text-sm sm:text-base px-6 py-3.5 rounded-2xl shadow-gold transition-all hover:-translate-y-0.5">
+                <i data-lucide="scale" class="w-5 h-5"></i>
+                <span>اطلب بالوزن والجرام</span>
+              </a>
+              <a href="#live-tracker" class="inline-flex items-center justify-center gap-2.5 bg-white hover:bg-primary hover:text-white text-primary border-2 border-primary font-extrabold text-sm sm:text-base px-6 py-3.5 rounded-2xl transition-all">
+                <i data-lucide="radar" class="w-5 h-5"></i>
+                <span>تتبع طلبك مباشر</span>
+              </a>
+            </div>
+
+            <!-- Highlights Strip -->
+            <div class="grid grid-cols-3 gap-3 pt-4 border-t border-gold/25">
+              <div class="bg-white/80 backdrop-blur-xs rounded-2xl p-3 border border-gold/25 shadow-xs">
+                <p class="text-lg sm:text-xl font-black text-primary">125 جم</p>
+                <p class="text-xs font-bold text-muted">بداية من 1/8 كيلو</p>
+              </div>
+              <div class="bg-white/80 backdrop-blur-xs rounded-2xl p-3 border border-gold/25 shadow-xs">
+                <p class="text-lg sm:text-xl font-black text-primary">25 دقيقة</p>
+                <p class="text-xs font-bold text-muted">متوسط التوصيل الحراري</p>
+              </div>
+              <div class="bg-white/80 backdrop-blur-xs rounded-2xl p-3 border border-gold/25 shadow-xs">
+                <p class="text-lg sm:text-xl font-black text-primary">100% بلدي</p>
+                <p class="text-xs font-bold text-muted">فحم طبيعي وذبح يومي</p>
+              </div>
+            </div>
+          </div>
+
+          <!-- Left Column (Second in RTL): Dual Rounded Photography Showcase -->
+          <div class="lg:col-span-6">
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 sm:gap-5 items-stretch">
+              <!-- Card 1: Hero Mandi -->
+              <div class="relative group rounded-3xl overflow-hidden shadow-royal border-2 border-gold/40 bg-primary min-h-[280px] sm:min-h-[360px]">
+                <img
+                  src="images/hero/hero-mandi.jpg"
+                  alt="صينية مندي لحم ضاني مدخن"
+                  data-dish-name="مندي لحم ضاني مدخن"
+                  data-fallback-sub="الدفن التقليدي على الفحم"
+                  onerror="window.handleImageError(this)"
+                  class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+                />
+                <div class="pointer-events-none absolute inset-0 bg-gradient-to-t from-black/80 via-black/15 to-transparent"></div>
+                <div class="absolute bottom-4 right-4 left-4 text-white">
+                  <span class="inline-block bg-gold text-charcoal text-[11px] font-black px-2.5 py-0.5 rounded-full mb-1.5">تجهيز الحفرة الأصلي</span>
+                  <h2 class="text-base sm:text-lg font-extrabold">مندي لحم ضاني ساخن</h2>
+                </div>
+              </div>
+
+              <!-- Card 2: Hero Grill -->
+              <div class="relative group rounded-3xl overflow-hidden shadow-royal border-2 border-gold/40 bg-primary min-h-[280px] sm:min-h-[360px] sm:translate-y-5">
+                <img
+                  src="images/hero/hero-grill.jpg"
+                  alt="أسياخ كباب وكفتة مشوية على الفحم"
+                  data-dish-name="كباب وكفتة على الفحم"
+                  data-fallback-sub="شواء فوري بالوزن الدقيق"
+                  onerror="window.handleImageError(this)"
+                  class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+                />
+                <div class="pointer-events-none absolute inset-0 bg-gradient-to-t from-black/80 via-black/15 to-transparent"></div>
+                <div class="absolute bottom-4 right-4 left-4 text-white">
+                  <span class="inline-block bg-primary border border-gold/60 text-gold text-[11px] font-black px-2.5 py-0.5 rounded-full mb-1.5">فحم جزورين طبيعي</span>
+                  <h2 class="text-base sm:text-lg font-extrabold">كباب وكفتة وطرب بلدي</h2>
+                </div>
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== 3. INTERACTIVE WEIGHT & GRAM ORDERING ==================== -->
+    <section id="order-by-weight" class="py-14 sm:py-20 border-t border-gold/20">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+
+        <!-- Section Header -->
+        <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-10">
+          <div class="space-y-3 max-w-2xl">
+            <span class="inline-flex items-center gap-2 text-primary font-extrabold text-xs sm:text-sm bg-primary/10 px-3.5 py-1 rounded-full">
+              <i data-lucide="scale" class="w-4 h-4 text-gold"></i>
+              <span>قسم الطلب بالوزن والجرام</span>
+            </span>
+            <h2 class="text-2xl sm:text-3xl lg:text-4xl font-black text-charcoal">
+              اطلب <span class="text-primary">بالجرام والربع والثُمن</span> على مزاجك
+            </h2>
+            <p class="font-tajawal text-muted text-sm sm:text-base">
+              اختر الوزن الجاهز أو اضبط الوزن الدقيق بزيادة أو نقصان <strong class="text-charcoal">25 جرام</strong> في كل ضغطة (الحد الأدنى للطلب 125 جرام - ثُمن كيلو) وسيتم احتساب السعر فوراً.
+            </p>
+          </div>
+
+          <!-- Scale Accuracy Callout -->
+          <div class="inline-flex items-center gap-3 bg-white border border-gold/40 rounded-2xl px-4 py-3 shadow-xs self-start lg:self-auto">
+            <div class="w-10 h-10 rounded-xl bg-gold/20 flex items-center justify-center text-primary shrink-0">
+              <i data-lucide="check-check" class="w-5 h-5"></i>
+            </div>
+            <div class="text-xs sm:text-sm">
+              <p class="font-extrabold text-charcoal">ميزان رقمي معتمد</p>
+              <p class="text-muted font-medium">الوزن صافي بعد الشواء والتجهيز</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Category Filter Tabs -->
+        <div id="category-tabs" class="flex flex-wrap items-center gap-2.5 mb-8" role="tablist" aria-label="تصنيفات المنيو">
+          <button type="button" data-category="all" class="category-tab active px-4 py-2.5 rounded-xl border border-gold/35 bg-white text-charcoal text-sm font-bold cursor-pointer">
+            كل الأصناف
+          </button>
+          <button type="button" data-category="mandi" class="category-tab px-4 py-2.5 rounded-xl border border-gold/35 bg-white text-charcoal text-sm font-bold cursor-pointer">
+            المندي الأصيل
+          </button>
+          <button type="button" data-category="grills" class="category-tab px-4 py-2.5 rounded-xl border border-gold/35 bg-white text-charcoal text-sm font-bold cursor-pointer">
+            المشويات والكفتة
+          </button>
+          <button type="button" data-category="chops" class="category-tab px-4 py-2.5 rounded-xl border border-gold/35 bg-white text-charcoal text-sm font-bold cursor-pointer">
+            الريش والطرب
+          </button>
+          <button type="button" data-category="chicken" class="category-tab px-4 py-2.5 rounded-xl border border-gold/35 bg-white text-charcoal text-sm font-bold cursor-pointer">
+            الفراخ المشوية
+          </button>
+        </div>
+
+        <!-- Dynamic Dish Cards Grid -->
+        <div id="menu-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-2 xl:grid-cols-3 gap-6 sm:gap-7">
+          <!-- Populated dynamically by app.js -->
+        </div>
+
+      </div>
+    </section>
+
+    <!-- ==================== 4. LIVE ORDER TRACKER SECTION ==================== -->
+    <section id="live-tracker" class="arabesque-burgundy text-white py-16 sm:py-20 border-y border-gold/35 relative overflow-hidden">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+
+        <!-- Tracker Header -->
+        <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-6 mb-10">
+          <div class="space-y-2.5">
+            <div class="inline-flex items-center gap-2 bg-gold/20 border border-gold/50 text-gold px-3.5 py-1 rounded-full text-xs sm:text-sm font-extrabold">
+              <i data-lucide="flame" class="w-4 h-4 flame-icon-flicker"></i>
+              <span>تتبع الطلب لحظة بلحظة</span>
+            </div>
+            <h2 class="text-2xl sm:text-3xl lg:text-4xl font-black">
+              راقب طلبك من <span class="text-gold">قلب الشواية</span> حتى باب بيتك
+            </h2>
+            <p id="tracker-order-summary" class="font-tajawal text-white/80 text-sm sm:text-base">
+              طلب تجريبي نشط رقم <span class="font-bold text-gold">#QM-2048</span> • جاري تجهيز المشويات على الفحم البلدي
+            </p>
+          </div>
+
+          <!-- Demo Controls -->
+          <div class="flex flex-wrap items-center gap-3">
+            <button id="next-stage-btn" type="button" class="inline-flex items-center gap-2 bg-gold hover:bg-gold-hover text-charcoal font-black text-sm px-5 py-3 rounded-xl shadow-gold transition-all cursor-pointer">
+              <i data-lucide="play-circle" class="w-5 h-5"></i>
+              <span>محاكاة المرحلة التالية</span>
+            </button>
+            <button id="reset-stage-btn" type="button" class="inline-flex items-center gap-1.5 bg-white/10 hover:bg-white/20 border border-white/25 text-white font-bold text-xs sm:text-sm px-4 py-3 rounded-xl transition-all cursor-pointer">
+              <i data-lucide="rotate-ccw" class="w-4 h-4 text-gold"></i>
+              <span>إعادة للشواية</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- 5-Step Interactive RTL Stepper -->
+        <div class="bg-primary-dark/70 border border-gold/30 rounded-3xl p-5 sm:p-8 mb-8 shadow-2xl">
+          <div id="tracker-steps" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-4 sm:gap-5">
+            <!-- Rendered by app.js -->
+          </div>
+        </div>
+
+        <!-- Stylized SVG Route Map Card -->
+        <div class="bg-white text-charcoal rounded-3xl p-5 sm:p-7 shadow-2xl border-2 border-gold/40">
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-center">
+            <div class="lg:col-span-4 space-y-3">
+              <div class="inline-flex items-center gap-2 bg-primary/10 text-primary px-3 py-1 rounded-full text-xs font-extrabold">
+                <i data-lucide="clock" class="w-4 h-4 text-gold"></i>
+                <span id="tracker-eta-badge">الوصول المتوقع: 25 دقيقة</span>
+              </div>
+              <h3 class="text-xl font-black text-charcoal">خريطة التوصيل الحراري المباشر</h3>
+              <p id="tracker-route-desc" class="font-tajawal text-sm text-muted leading-relaxed">
+                بمجرد خروج الطلب من الشواية يتم تغليفه حرارياً في حافظات مخصصة لضمان وصول المندي والمشويات ساخنة كأنها على السفرة فوراً.
+              </p>
+              <div class="flex items-center gap-3 pt-1">
+                <div class="flex items-center gap-1.5 text-xs font-bold text-primary">
+                  <span class="w-3 h-3 rounded-full bg-primary inline-block"></span>
+                  <span>فرع قصر المندي</span>
+                </div>
+                <div class="flex items-center gap-1.5 text-xs font-bold text-charcoal">
+                  <span class="w-3 h-3 rounded-full bg-gold inline-block"></span>
+                  <span id="tracker-dest-label">عنوان التوصيل</span>
+                </div>
+              </div>
+            </div>
+
+            <!-- Stylized Inline SVG Route Map -->
+            <div class="lg:col-span-8">
+              <div class="rounded-2xl bg-cream border border-gold/30 p-3 sm:p-4 overflow-hidden">
+                <svg id="tracker-route-svg" viewBox="0 0 720 190" class="w-full h-auto" role="img" aria-label="مسار توصيل الطلب من المطعم إلى العميل">
+                  <!-- Subtle Map Grid -->
+                  <defs>
+                    <pattern id="mapGrid" width="36" height="36" patternUnits="userSpaceOnUse">
+                      <path d="M 36 0 L 0 0 0 36" fill="none" stroke="#C59B38" stroke-opacity="0.16" stroke-width="1"/>
+                    </pattern>
+                  </defs>
+                  <rect width="720" height="190" rx="14" fill="url(#mapGrid)" />
+
+                  <!-- Stylized City Blocks / Streets -->
+                  <path d="M 0 135 Q 180 155 360 110 T 720 120" fill="none" stroke="#6E625D" stroke-opacity="0.14" stroke-width="12" stroke-linecap="round"/>
+                  <path d="M 120 0 L 140 190 M 360 0 L 340 190 M 560 0 L 590 190" stroke="#6E625D" stroke-opacity="0.10" stroke-width="8"/>
+
+                  <!-- Base Route Path (Right Restaurant -> Left Delivery in RTL visual flow) -->
+                  <path id="route-base-path" d="M 615 110 C 510 40, 410 145, 340 90 C 260 30, 175 130, 105 95" fill="none" stroke="#6E625D" stroke-opacity="0.28" stroke-width="6" stroke-dasharray="10 8" stroke-linecap="round"/>
+
+                  <!-- Active Gold Progress Path -->
+                  <path id="route-progress-path" d="M 615 110 C 510 40, 410 145, 340 90 C 260 30, 175 130, 105 95" fill="none" stroke="#C59B38" stroke-width="6" stroke-linecap="round"/>
+
+                  <!-- Restaurant Pin (Right side in RTL) -->
+                  <g transform="translate(615, 110)">
+                    <circle r="20" fill="#6B141A" fill-opacity="0.16"/>
+                    <circle r="13" fill="#6B141A" stroke="#C59B38" stroke-width="3"/>
+                    <path d="M-5 2 H5 M-4 -2 C-4 -6 4 -6 4 -2 Z" fill="#C59B38"/>
+                    <rect x="-64" y="22" width="128" height="26" rx="13" fill="#6B141A"/>
+                    <text x="0" y="39" text-anchor="middle" fill="#FFFFFF" font-family="Cairo, sans-serif" font-size="11" font-weight="800">قصر المندي (الشواية)</text>
+                  </g>
+
+                  <!-- Delivery Destination Pin (Left side in RTL) -->
+                  <g transform="translate(105, 95)">
+                    <circle r="20" fill="#C59B38" fill-opacity="0.22"/>
+                    <circle r="13" fill="#C59B38" stroke="#221A17" stroke-width="2.5"/>
+                    <circle r="4.5" fill="#221A17"/>
+                    <rect x="-66" y="22" width="132" height="26" rx="13" fill="#221A17"/>
+                    <text id="svg-dest-text" x="0" y="39" text-anchor="middle" fill="#FAF6F0" font-family="Cairo, sans-serif" font-size="11" font-weight="800">موقع العميل</text>
+                  </g>
+
+                  <!-- Moving Courier Marker -->
+                  <g id="route-courier-marker" transform="translate(475, 76)">
+                    <circle r="16" fill="#FFFFFF" stroke="#6B141A" stroke-width="3"/>
+                    <text x="0" y="5" text-anchor="middle" font-size="15">🔥</text>
+                  </g>
+                </svg>
+              </div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- ==================== 5. BRANCHES & OFFERS SECTION ==================== -->
+    <section id="branches-offers" class="py-16 sm:py-20">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-14">
+
+        <!-- Offers Header + 3 Signature Offers -->
+        <div>
+          <div class="text-center max-w-2xl mx-auto mb-10 space-y-2.5">
+            <span class="inline-flex items-center gap-2 text-primary font-extrabold text-xs sm:text-sm bg-gold/25 px-4 py-1 rounded-full">
+              <i data-lucide="sparkles" class="w-4 h-4 text-primary"></i>
+              <span>عروض الولائم واللمة المصرية</span>
+            </span>
+            <h2 class="text-2xl sm:text-3xl lg:text-4xl font-black text-charcoal">أقوى عروض <span class="text-primary">قصر المندي</span></h2>
+            <p class="font-tajawal text-muted text-sm sm:text-base">باقات متكاملة بأوزان واضحة وتجهيز فوري على الفحم مع الأرز البسمتي والسلطات.</p>
+          </div>
+
+          <div id="offers-grid" class="grid grid-cols-1 md:grid-cols-3 gap-6">
+            <!-- Offer 1 -->
+            <article class="bg-white rounded-3xl p-6 border border-gold/35 shadow-royal flex flex-col justify-between relative overflow-hidden">
+              <span class="absolute top-4 left-4 bg-primary text-gold text-xs font-black px-3 py-1 rounded-full">وفر 160 ج.م</span>
+              <div class="space-y-3 pt-2">
+                <div class="w-12 h-12 rounded-2xl bg-primary/10 text-primary flex items-center justify-center">
+                  <i data-lucide="crown" class="w-6 h-6 text-gold"></i>
+                </div>
+                <h3 class="text-xl font-black text-charcoal">وليمة قصر المندي العائلية</h3>
+                <p class="font-tajawal text-sm text-muted leading-relaxed">
+                  1 كيلو مندي لحم ضاني + 1 كيلو مشكل كباب وكفتة بلدي + 2 سرفيس أرز مندي بالزبيب والمكسرات + طحينة وسلطات.
+                </p>
+              </div>
+              <div class="pt-5 mt-5 border-t border-gold/20 flex items-center justify-between gap-3">
+                <div>
+                  <span class="text-xs text-muted line-through block">2150 ج.م</span>
+                  <span class="text-2xl font-black text-primary">1990 <span class="text-xs font-bold">ج.م</span></span>
+                </div>
+                <button type="button" data-offer-id="offer-family" class="add-offer-btn bg-gold hover:bg-gold-hover text-charcoal font-extrabold text-sm px-4 py-2.5 rounded-xl shadow-xs transition-all cursor-pointer">
+                  أضف للسلة
+                </button>
+              </div>
+            </article>
+
+            <!-- Offer 2 -->
+            <article class="bg-primary text-white rounded-3xl p-6 border-2 border-gold shadow-royal flex flex-col justify-between relative overflow-hidden">
+              <span class="absolute top-4 left-4 bg-gold text-charcoal text-xs font-black px-3 py-1 rounded-full">الأكثر طلباً</span>
+              <div class="space-y-3 pt-2">
+                <div class="w-12 h-12 rounded-2xl bg-white/10 text-gold flex items-center justify-center">
+                  <i data-lucide="scale" class="w-6 h-6"></i>
+                </div>
+                <h3 class="text-xl font-black">تشكيلة الأربعة ثُمن الملكية</h3>
+                <p class="font-tajawal text-sm text-white/80 leading-relaxed">
+                  ثُمن كفتة (125 جم) + ثُمن كباب (125 جم) + ثُمن طرب (125 جم) + ثُمن ريش ضاني (125 جم) بإجمالي نصف كيلو مشكل فاخر.
+                </p>
+              </div>
+              <div class="pt-5 mt-5 border-t border-gold/30 flex items-center justify-between gap-3">
+                <div>
+                  <span class="text-xs text-white/60 line-through block">740 ج.م</span>
+                  <span class="text-2xl font-black text-gold">640 <span class="text-xs font-bold text-white">ج.م</span></span>
+                </div>
+                <button type="button" data-offer-id="offer-quartet" class="add-offer-btn bg-gold hover:bg-gold-hover text-charcoal font-extrabold text-sm px-4 py-2.5 rounded-xl shadow-gold transition-all cursor-pointer">
+                  أضف للسلة
+                </button>
+              </div>
+            </article>
+
+            <!-- Offer 3 -->
+            <article class="bg-white rounded-3xl p-6 border border-gold/35 shadow-royal flex flex-col justify-between relative overflow-hidden">
+              <span class="absolute top-4 left-4 bg-gold/25 text-primary text-xs font-black px-3 py-1 rounded-full">توصيل سريع</span>
+              <div class="space-y-3 pt-2">
+                <div class="w-12 h-12 rounded-2xl bg-primary/10 text-primary flex items-center justify-center">
+                  <i data-lucide="flame" class="w-6 h-6 text-primary"></i>
+                </div>
+                <h3 class="text-xl font-black text-charcoal">بوكس الفحم والمندي الثنائي</h3>
+                <p class="font-tajawal text-sm text-muted leading-relaxed">
+                  نصف كيلو فراخ مشوية على الفحم + 1/4 كيلو كفتة بلدي + سرفيس أرز مندي بسمتي + ثومية وطحينة وعيش بلدي ساخن.
+                </p>
+              </div>
+              <div class="pt-5 mt-5 border-t border-gold/20 flex items-center justify-between gap-3">
+                <div>
+                  <span class="text-xs text-muted line-through block">590 ج.م</span>
+                  <span class="text-2xl font-black text-primary">520 <span class="text-xs font-bold">ج.م</span></span>
+                </div>
+                <button type="button" data-offer-id="offer-duo" class="add-offer-btn bg-gold hover:bg-gold-hover text-charcoal font-extrabold text-sm px-4 py-2.5 rounded-xl shadow-xs transition-all cursor-pointer">
+                  أضف للسلة
+                </button>
+              </div>
+            </article>
+          </div>
+        </div>
+
+        <!-- 3 Cairo & Giza Branches -->
+        <div>
+          <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-8">
+            <div>
+              <span class="text-primary font-extrabold text-sm">فروع القاهرة والجيزة</span>
+              <h3 class="text-2xl sm:text-3xl font-black text-charcoal mt-1">أقرب فرع ليك ساخن دائماً</h3>
+            </div>
+            <p class="text-sm font-bold text-muted flex items-center gap-2">
+              <i data-lucide="clock" class="w-4 h-4 text-gold"></i>
+              <span>مواعيد العمل يومياً: 12:00 ظهراً – 2:00 صباحاً</span>
+            </p>
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+            <!-- Branch 1 -->
+            <div class="bg-white rounded-3xl p-6 border border-gold/30 shadow-xs hover:shadow-royal transition-shadow space-y-4">
+              <div class="flex items-center justify-between">
+                <span class="bg-primary text-white text-xs font-extrabold px-3 py-1 rounded-full">فرع القاهرة</span>
+                <span class="text-xs font-bold text-emerald-700 bg-emerald-50 px-2.5 py-1 rounded-full">مفتوح الآن</span>
+              </div>
+              <h4 class="text-xl font-black text-charcoal">فرع مدينة نصر</h4>
+              <p class="font-tajawal text-sm text-muted flex items-start gap-2">
+                <i data-lucide="map-pin" class="w-4 h-4 text-gold shrink-0 mt-1"></i>
+                <span>48 شارع عباس العقاد، بجوار الحديقة الدولية، مدينة نصر</span>
+              </p>
+              <div class="pt-3 border-t border-gold/20 flex items-center justify-between text-xs font-bold text-primary">
+                <span>تغطية: مدينة نصر ومصر الجديدة والتجمع</span>
+                <span dir="ltr" class="text-charcoal font-black">19XXX</span>
+              </div>
+            </div>
+
+            <!-- Branch 2 -->
+            <div class="bg-white rounded-3xl p-6 border border-gold/30 shadow-xs hover:shadow-royal transition-shadow space-y-4">
+              <div class="flex items-center justify-between">
+                <span class="bg-primary text-white text-xs font-extrabold px-3 py-1 rounded-full">فرع الجيزة</span>
+                <span class="text-xs font-bold text-emerald-700 bg-emerald-50 px-2.5 py-1 rounded-full">مفتوح الآن</span>
+              </div>
+              <h4 class="text-xl font-black text-charcoal">فرع المهندسين</h4>
+              <p class="font-tajawal text-sm text-muted flex items-start gap-2">
+                <i data-lucide="map-pin" class="w-4 h-4 text-gold shrink-0 mt-1"></i>
+                <span>22 شارع جامعة الدول العربية، أمام سور نادي الزمالك، المهندسين</span>
+              </p>
+              <div class="pt-3 border-t border-gold/20 flex items-center justify-between text-xs font-bold text-primary">
+                <span>تغطية: المهندسين والدقي والزمالك</span>
+                <span dir="ltr" class="text-charcoal font-black">19XXX</span>
+              </div>
+            </div>
+
+            <!-- Branch 3 -->
+            <div class="bg-white rounded-3xl p-6 border border-gold/30 shadow-xs hover:shadow-royal transition-shadow space-y-4">
+              <div class="flex items-center justify-between">
+                <span class="bg-primary text-white text-xs font-extrabold px-3 py-1 rounded-full">فرع القاهرة</span>
+                <span class="text-xs font-bold text-emerald-700 bg-emerald-50 px-2.5 py-1 rounded-full">مفتوح الآن</span>
+              </div>
+              <h4 class="text-xl font-black text-charcoal">فرع المعادي</h4>
+              <p class="font-tajawal text-sm text-muted flex items-start gap-2">
+                <i data-lucide="map-pin" class="w-4 h-4 text-gold shrink-0 mt-1"></i>
+                <span>85 شارع 9 الرئيسي، خطوات من محطة مترو المعادي، المعادي</span>
+              </p>
+              <div class="pt-3 border-t border-gold/20 flex items-center justify-between text-xs font-bold text-primary">
+                <span>تغطية: المعادي ودجلة والمقطم</span>
+                <span dir="ltr" class="text-charcoal font-black">19XXX</span>
+              </div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- ==================== 8. TRUST STRIP ==================== -->
+    <section class="bg-white border-y border-gold/30 py-10">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+          <div class="flex items-center gap-4 p-4 rounded-2xl bg-cream border border-gold/25">
+            <div class="w-12 h-12 rounded-2xl bg-primary text-gold flex items-center justify-center shrink-0">
+              <i data-lucide="scale" class="w-6 h-6"></i>
+            </div>
+            <div>
+              <h3 class="font-black text-charcoal text-base">دقة الميزان بداية من 1/8 كيلو</h3>
+              <p class="font-tajawal text-xs text-muted mt-0.5">اطلب من 125 جرام وبزيادة كل 25 جرام بكل شفافية.</p>
+            </div>
+          </div>
+
+          <div class="flex items-center gap-4 p-4 rounded-2xl bg-cream border border-gold/25">
+            <div class="w-12 h-12 rounded-2xl bg-primary text-gold flex items-center justify-center shrink-0">
+              <i data-lucide="truck" class="w-6 h-6"></i>
+            </div>
+            <div>
+              <h3 class="font-black text-charcoal text-base">توصيل حراري ساخن وسريع</h3>
+              <p class="font-tajawal text-xs text-muted mt-0.5">حافظات حرارية تحفظ نكهة الفحم وسخونة المندي لباب بيتك.</p>
+            </div>
+          </div>
+
+          <div class="flex items-center gap-4 p-4 rounded-2xl bg-cream border border-gold/25">
+            <div class="w-12 h-12 rounded-2xl bg-primary text-gold flex items-center justify-center shrink-0">
+              <i data-lucide="shield-check" class="w-6 h-6"></i>
+            </div>
+            <div>
+              <h3 class="font-black text-charcoal text-base">لحوم بلدي طازجة 100%</h3>
+              <p class="font-tajawal text-xs text-muted mt-0.5">ذبح يومي وتتبيلات مصرية أصلية بدون أي إضافات.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ==================== FOOTER ==================== -->
+  <footer class="bg-charcoal text-cream pt-14 pb-8 border-t-4 border-gold">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-10 pb-10 border-b border-white/10">
+        <div class="space-y-4">
+          <div class="flex items-center gap-3">
+            <div class="w-11 h-11 rounded-xl bg-primary border border-gold/50 flex items-center justify-center">
+              <svg class="w-7 h-7 text-gold" viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                <path d="M24 10C15 10 9.5 16.5 9.5 24H38.5C38.5 16.5 33 10 24 10Z" fill="currentColor" fill-opacity="0.22" stroke="currentColor" stroke-width="2.2" />
+                <path d="M6.5 24H41.5V29H6.5V24Z" stroke="currentColor" stroke-width="2" />
+                <path d="M10 29V40M19 29V40M29 29V40M38 29V40M6 40H42" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" />
+              </svg>
+            </div>
+            <div>
+              <span class="block text-xl font-black text-white">قصر المندي</span>
+              <span class="block text-xs text-gold font-bold">ملوك المندي والمشويات</span>
+            </div>
+          </div>
+          <p class="font-tajawal text-sm text-white/70 leading-relaxed">
+            أصالة المندي المدفون وخبرة المشويات المصرية على الفحم، نصل إليك أينما كنت بأدق أوزان وأعلى جودة.
+          </p>
+        </div>
+
+        <div>
+          <h4 class="font-extrabold text-gold mb-4">روابط سريعة</h4>
+          <ul class="space-y-2.5 text-sm text-white/80">
+            <li><a href="#hero" class="hover:text-gold transition-colors">الرئيسية</a></li>
+            <li><a href="#order-by-weight" class="hover:text-gold transition-colors">الطلب بالوزن والجرام</a></li>
+            <li><a href="#menu-grid" class="hover:text-gold transition-colors">منيو المشويات</a></li>
+            <li><a href="#live-tracker" class="hover:text-gold transition-colors">تتبع الطلب لحظة بلحظة</a></li>
+            <li><a href="#branches-offers" class="hover:text-gold transition-colors">الفروع والعروض</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <h4 class="font-extrabold text-gold mb-4">فروعنا</h4>
+          <ul class="space-y-2.5 text-sm text-white/80 font-tajawal">
+            <li>مدينة نصر: 48 ش عباس العقاد</li>
+            <li>المهندسين: 22 ش جامعة الدول العربية</li>
+            <li>المعادي: 85 شارع 9 الرئيسي</li>
+          </ul>
+        </div>
+
+        <div class="space-y-3">
+          <h4 class="font-extrabold text-gold">الخط الساخن للطلبات</h4>
+          <a href="tel:19000" class="inline-flex items-center gap-2 bg-primary hover:bg-primary-dark border border-gold/50 text-gold font-black text-xl px-5 py-3 rounded-2xl transition-colors">
+            <i data-lucide="phone-call" class="w-5 h-5"></i>
+            <span dir="ltr">19XXX</span>
+          </a>
+          <p class="text-xs text-white/60 font-tajawal">متاح يومياً من 12 ظهراً حتى 2 صباحاً</p>
+        </div>
+      </div>
+
+      <div class="pt-6 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-white/55">
+        <p>© 2026 قصر المندي (Qasr El Mandi) - جميع الحقوق محفوظة.</p>
+        <p>مصمم بعناية لتجربة طلب عربية أصيلة بالوزن والجرام</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ==================== 6. SLIDE-OVER RTL CART DRAWER ==================== -->
+  <div id="cart-backdrop" class="fixed inset-0 bg-black/60 backdrop-blur-xs z-50 hidden opacity-0 transition-opacity duration-200" aria-hidden="true"></div>
+  <aside id="cart-drawer" class="cart-drawer-panel cart-drawer-closed fixed top-0 left-0 h-full w-full max-w-md bg-cream text-charcoal z-50 shadow-2xl flex flex-col border-r-2 border-gold/40" role="dialog" aria-modal="true" aria-labelledby="cart-drawer-title" aria-hidden="true">
+    <!-- Cart Header -->
+    <div class="bg-primary text-white p-5 flex items-center justify-between border-b border-gold/30 shrink-0">
+      <div class="flex items-center gap-2.5">
+        <i data-lucide="shopping-bag" class="w-5 h-5 text-gold"></i>
+        <h2 id="cart-drawer-title" class="text-lg font-black">سلة طلبات قصر المندي</h2>
+        <span id="cart-header-count" class="bg-gold text-charcoal text-xs font-black px-2 py-0.5 rounded-full">0</span>
+      </div>
+      <button id="close-cart-btn" type="button" class="p-2 rounded-xl bg-white/10 hover:bg-white/20 text-white transition-colors" aria-label="إغلاق السلة">
+        <i data-lucide="x" class="w-5 h-5"></i>
+      </button>
+    </div>
+
+    <!-- Cart Scrollable Body -->
+    <div class="flex-1 overflow-y-auto p-5 space-y-5">
+      <!-- Items Container -->
+      <div id="cart-items-container" class="space-y-3.5">
+        <!-- Populated dynamically -->
+      </div>
+
+      <!-- Customer Delivery Address Selector -->
+      <div id="cart-address-section" class="bg-white rounded-2xl p-4 border border-gold/35 shadow-xs space-y-3">
+        <!-- Populated dynamically -->
+      </div>
+    </div>
+
+    <!-- Cart Summary & Checkout Footer -->
+    <div class="bg-white border-t border-gold/30 p-5 space-y-3 shrink-0 shadow-[0_-8px_24px_rgba(0,0,0,0.06)]">
+      <div class="space-y-1.5 text-sm">
+        <div class="flex items-center justify-between text-muted font-bold">
+          <span>المجموع الفرعي</span>
+          <span id="cart-subtotal">0 ج.م</span>
+        </div>
+        <div class="flex items-center justify-between text-muted font-bold">
+          <span>رسوم التوصيل الحراري</span>
+          <span id="cart-delivery-fee">35 ج.م</span>
+        </div>
+        <div class="flex items-center justify-between text-charcoal font-black text-lg pt-2 border-t border-gold/20">
+          <span>الإجمالي النهائي</span>
+          <span id="cart-total" class="text-primary">0 ج.م</span>
+        </div>
+      </div>
+
+      <button id="checkout-btn" type="button" class="w-full bg-gold hover:bg-gold-hover disabled:opacity-50 disabled:cursor-not-allowed text-charcoal font-black text-base py-3.5 px-5 rounded-2xl shadow-gold transition-all flex items-center justify-center gap-2 cursor-pointer">
+        <span>تأكيد الطلب وبدء التتبع</span>
+        <i data-lucide="arrow-left" class="w-5 h-5"></i>
+      </button>
+    </div>
+  </aside>
+
+  <!-- ==================== 7. SPLIT-SCREEN CUSTOMER AUTH & ADDRESS MODAL ==================== -->
+  <div id="auth-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-3 sm:p-6 bg-black/70 backdrop-blur-xs" role="dialog" aria-modal="true" aria-labelledby="auth-modal-title" aria-hidden="true">
+    <div class="relative w-full max-w-5xl max-h-[92vh] bg-white rounded-3xl shadow-2xl overflow-hidden flex flex-col lg:flex-row border-2 border-gold/50">
+
+      <!-- Close Modal Button -->
+      <button id="close-auth-modal-btn" type="button" class="absolute top-4 left-4 z-20 p-2 rounded-full bg-black/30 hover:bg-black/50 lg:bg-charcoal/10 lg:hover:bg-charcoal/20 text-white lg:text-charcoal transition-colors" aria-label="إغلاق نافذة الحساب">
+        <i data-lucide="x" class="w-5 h-5"></i>
+      </button>
+
+      <!-- RIGHT PANEL (60%, #FFFFFF - First in RTL flex-row = visual Right!) -->
+      <div class="w-full lg:w-[60%] bg-white p-5 sm:p-8 overflow-y-auto max-h-[92vh]">
+        <div class="flex flex-wrap items-center justify-between gap-3 mb-6">
+          <div>
+            <h2 id="auth-modal-title" class="text-xl sm:text-2xl font-black text-charcoal">حساب عملاء قصر المندي</h2>
+            <p class="text-xs sm:text-sm text-muted font-tajawal mt-0.5">احفظ عناوينك واطلب بالوزن وتابع طلباتك بسهولة</p>
+          </div>
+        </div>
+
+        <!-- Tabs: إنشاء حساب جديد | تسجيل الدخول | حسابي وعناويني (when logged in) -->
+        <div id="auth-tabs" class="flex flex-wrap gap-2 bg-cream p-1.5 rounded-2xl border border-gold/25 mb-6" role="tablist">
+          <button type="button" data-auth-tab="register" class="auth-tab-btn flex-1 py-2.5 px-3 rounded-xl text-xs sm:text-sm font-extrabold transition-all cursor-pointer bg-primary text-white shadow">
+            إنشاء حساب جديد
+          </button>
+          <button type="button" data-auth-tab="login" class="auth-tab-btn flex-1 py-2.5 px-3 rounded-xl text-xs sm:text-sm font-extrabold transition-all cursor-pointer text-charcoal hover:bg-white">
+            تسجيل الدخول
+          </button>
+          <button id="account-tab-btn" type="button" data-auth-tab="account" class="auth-tab-btn hidden flex-1 py-2.5 px-3 rounded-xl text-xs sm:text-sm font-extrabold transition-all cursor-pointer text-charcoal hover:bg-white">
+            حسابي وعناويني
+          </button>
+        </div>
+
+        <!-- TAB 1: REGISTRATION FORM -->
+        <form id="register-form" class="space-y-4">
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+            <div>
+              <label for="reg-name" class="block text-xs font-extrabold text-charcoal mb-1.5">الاسم بالكامل <span class="text-primary">*</span></label>
+              <input id="reg-name" type="text" required placeholder="مثال: أحمد محمود حسن" class="w-full rounded-xl border border-gold/40 bg-cream/40 px-3.5 py-2.5 text-sm focus:border-primary focus:bg-white outline-none" />
+            </div>
+
+            <div>
+              <label for="reg-phone" class="block text-xs font-extrabold text-charcoal mb-1.5">رقم الموبايل <span class="text-primary">*</span></label>
+              <div class="flex items-stretch rounded-xl border border-gold/40 bg-cream/40 overflow-hidden focus-within:border-primary focus-within:bg-white">
+                <input id="reg-phone" type="tel" required dir="ltr" placeholder="10XXXXXXXX" pattern="[0-9]{10,11}" class="w-full bg-transparent px-3 py-2.5 text-sm text-left outline-none" />
+                <span dir="ltr" class="bg-primary/10 text-primary font-black text-xs px-3 flex items-center border-r border-gold/30 shrink-0">+20</span>
+              </div>
+            </div>
+
+            <div>
+              <label for="reg-email" class="block text-xs font-extrabold text-charcoal mb-1.5">البريد الإلكتروني (اختياري)</label>
+              <input id="reg-email" type="email" dir="ltr" placeholder="name@example.com" class="w-full rounded-xl border border-gold/40 bg-cream/40 px-3.5 py-2.5 text-sm text-left focus:border-primary focus:bg-white outline-none" />
+            </div>
+
+            <div>
+              <label for="reg-password" class="block text-xs font-extrabold text-charcoal mb-1.5">كلمة المرور <span class="text-primary">*</span></label>
+              <input id="reg-password" type="password" required minlength="4" placeholder="••••••••" class="w-full rounded-xl border border-gold/40 bg-cream/40 px-3.5 py-2.5 text-sm focus:border-primary focus:bg-white outline-none" />
+            </div>
+          </div>
+
+          <!-- Delivery Address Section -->
+          <div class="pt-4 mt-2 border-t border-gold/25 space-y-3.5">
+            <div class="flex items-center justify-between flex-wrap gap-2">
+              <h3 class="text-sm font-black text-primary flex items-center gap-1.5">
+                <i data-lucide="map-pin" class="w-4 h-4 text-gold"></i>
+                <span>عنوان التوصيل الأول</span>
+              </h3>
+
+              <!-- Address Label Pills -->
+              <div class="flex items-center gap-1.5" role="radiogroup" aria-label="تصنيف العنوان">
+                <button type="button" data-addr-label="المنزل" class="reg-addr-pill active px-3 py-1 rounded-full text-xs font-bold border border-gold bg-gold text-charcoal cursor-pointer">المنزل</button>
+                <button type="button" data-addr-label="العمل" class="reg-addr-pill px-3 py-1 rounded-full text-xs font-bold border border-gold/40 bg-cream text-charcoal cursor-pointer">العمل</button>
+                <button type="button" data-addr-label="عنوان آخر" class="reg-addr-pill px-3 py-1 rounded-full text-xs font-bold border border-gold/40 bg-cream text-charcoal cursor-pointer">عنوان آخر</button>
+              </div>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+              <div>
+                <label for="reg-governorate" class="block text-xs font-extrabold text-charcoal mb-1.5">المحافظة <span class="text-primary">*</span></label>
+                <select id="reg-governorate" required class="w-full rounded-xl border border-gold/40 bg-cream/40 px-3 py-2.5 text-sm focus:border-primary focus:bg-white outline-none">
+                  <option value="القاهرة">القاهرة</option>
+                  <option value="الجيزة">الجيزة</option>
+                  <option value="القليوبية">القليوبية</option>
+                  <option value="الإسكندرية">الإسكندرية</option>
+                  <option value="الشرقية">الشرقية</option>
+                </select>
+              </div>
+
+              <div>
+                <label for="reg-area" class="block text-xs font-extrabold text-charcoal mb-1.5">المنطقة / الحي <span class="text-primary">*</span></label>
+                <input id="reg-area" type="text" required placeholder="مثال: مدينة نصر - الحي السابع" class="w-full rounded-xl border border-gold/40 bg-cream/40 px-3.5 py-2.5 text-sm focus:border-primary focus:bg-white outline-none" />
+              </div>
+            </div>
+
+            <div>
+              <label for="reg-street" class="block text-xs font-extrabold text-charcoal mb-1.5">اسم الشارع ورقم العقار <span class="text-primary">*</span></label>
+              <input id="reg-street" type="text" required placeholder="مثال: 15 شارع مكرم عبيد - برج اللؤلؤة" class="w-full rounded-xl border border-gold/40 bg-cream/40 px-3.5 py-2.5 text-sm focus:border-primary focus:bg-white outline-none" />
+            </div>
+
+            <div class="grid grid-cols-2 sm:grid-cols-3 gap-3">
+              <div>
+                <label for="reg-floor" class="block text-xs font-extrabold text-charcoal mb-1.5">الدور</label>
+                <input id="reg-floor" type="text" placeholder="مثال: 4" class="w-full rounded-xl border border-gold/40 bg-cream/40 px-3 py-2.5 text-sm focus:border-primary focus:bg-white outline-none" />
+              </div>
+              <div>
+                <label for="reg-apt" class="block text-xs font-extrabold text-charcoal mb-1.5">رقم الشقة</label>
+                <input id="reg-apt" type="text" placeholder="مثال: 12" class="w-full rounded-xl border border-gold/40 bg-cream/40 px-3 py-2.5 text-sm focus:border-primary focus:bg-white outline-none" />
+              </div>
+              <div class="col-span-2 sm:col-span-1">
+                <label for="reg-landmark" class="block text-xs font-extrabold text-charcoal mb-1.5">علامة مميزة</label>
+                <input id="reg-landmark" type="text" placeholder="بجوار صيدلية..." class="w-full rounded-xl border border-gold/40 bg-cream/40 px-3 py-2.5 text-sm focus:border-primary focus:bg-white outline-none" />
+              </div>
+            </div>
+          </div>
+
+          <button type="submit" class="w-full bg-gold hover:bg-gold-hover text-charcoal font-black text-sm sm:text-base py-3.5 rounded-2xl shadow-gold transition-all cursor-pointer">
+            إنشاء الحساب وحفظ العنوان
+          </button>
+        </form>
+
+        <!-- TAB 2: LOGIN FORM -->
+        <form id="login-form" class="space-y-4 hidden">
+          <div>
+            <label for="login-phone" class="block text-xs font-extrabold text-charcoal mb-1.5">رقم الموبايل <span class="text-primary">*</span></label>
+            <div class="flex items-stretch rounded-xl border border-gold/40 bg-cream/40 overflow-hidden focus-within:border-primary focus-within:bg-white">
+              <input id="login-phone" type="tel" required dir="ltr" placeholder="10XXXXXXXX" class="w-full bg-transparent px-3 py-3 text-sm text-left outline-none" />
+              <span dir="ltr" class="bg-primary/10 text-primary font-black text-xs px-3 flex items-center border-r border-gold/30 shrink-0">+20</span>
+            </div>
+          </div>
+
+          <div>
+            <label for="login-password" class="block text-xs font-extrabold text-charcoal mb-1.5">كلمة المرور <span class="text-primary">*</span></label>
+            <input id="login-password" type="password" required placeholder="••••••••" class="w-full rounded-xl border border-gold/40 bg-cream/40 px-3.5 py-3 text-sm focus:border-primary focus:bg-white outline-none" />
+          </div>
+
+          <p id="login-error" class="hidden text-xs font-bold text-red-700 bg-red-50 border border-red-200 rounded-xl px-3 py-2"></p>
+
+          <button type="submit" class="w-full bg-primary hover:bg-primary-dark text-white font-black text-sm sm:text-base py-3.5 rounded-2xl shadow-royal transition-all cursor-pointer">
+            تسجيل الدخول
+          </button>
+
+          <div class="bg-cream rounded-2xl p-3.5 border border-gold/30 text-xs text-muted font-tajawal flex items-center justify-between gap-2">
+            <span>حساب تجريبي سريع للاختبار: <strong class="text-charcoal" dir="ltr">+20 1001234567</strong> / كلمة المرور: <strong class="text-charcoal" dir="ltr">1234</strong></span>
+            <button id="fill-demo-login-btn" type="button" class="text-primary font-extrabold underline shrink-0 cursor-pointer">تعبئة تلقائية</button>
+          </div>
+        </form>
+
+        <!-- TAB 3: ACCOUNT & ADDRESSES MANAGEMENT (Shown when logged in) -->
+        <div id="account-panel" class="space-y-5 hidden">
+          <!-- User Info Summary -->
+          <div id="account-user-card" class="bg-cream rounded-2xl p-4 border border-gold/35 flex flex-wrap items-center justify-between gap-3">
+            <!-- Populated by app.js -->
+          </div>
+
+          <!-- Saved Addresses -->
+          <div class="space-y-2.5">
+            <h3 class="text-sm font-black text-charcoal">العناوين المحفوظة</h3>
+            <div id="account-addresses-list" class="space-y-2.5">
+              <!-- Populated by app.js -->
+            </div>
+          </div>
+
+          <!-- Add New Address Form -->
+          <form id="add-address-form" class="pt-4 border-t border-gold/25 space-y-3">
+            <div class="flex items-center justify-between flex-wrap gap-2">
+              <h4 class="text-sm font-black text-primary">إضافة عنوان توصيل جديد</h4>
+              <div class="flex items-center gap-1.5">
+                <button type="button" data-new-addr-label="المنزل" class="new-addr-pill active px-3 py-1 rounded-full text-xs font-bold border border-gold bg-gold text-charcoal cursor-pointer">المنزل</button>
+                <button type="button" data-new-addr-label="العمل" class="new-addr-pill px-3 py-1 rounded-full text-xs font-bold border border-gold/40 bg-cream text-charcoal cursor-pointer">العمل</button>
+                <button type="button" data-new-addr-label="عنوان آخر" class="new-addr-pill px-3 py-1 rounded-full text-xs font-bold border border-gold/40 bg-cream text-charcoal cursor-pointer">عنوان آخر</button>
+              </div>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+              <select id="new-governorate" required class="w-full rounded-xl border border-gold/40 bg-cream/40 px-3 py-2 text-sm outline-none">
+                <option value="القاهرة">القاهرة</option>
+                <option value="الجيزة">الجيزة</option>
+                <option value="القليوبية">القليوبية</option>
+                <option value="الإسكندرية">الإسكندرية</option>
+              </select>
+              <input id="new-area" type="text" required placeholder="المنطقة / الحي" class="w-full rounded-xl border border-gold/40 bg-cream/40 px-3 py-2 text-sm outline-none" />
+            </div>
+            <input id="new-street" type="text" required placeholder="اسم الشارع ورقم العقار" class="w-full rounded-xl border border-gold/40 bg-cream/40 px-3 py-2 text-sm outline-none" />
+            <div class="grid grid-cols-3 gap-2.5">
+              <input id="new-floor" type="text" placeholder="الدور" class="w-full rounded-xl border border-gold/40 bg-cream/40 px-3 py-2 text-sm outline-none" />
+              <input id="new-apt" type="text" placeholder="الشقة" class="w-full rounded-xl border border-gold/40 bg-cream/40 px-3 py-2 text-sm outline-none" />
+              <input id="new-landmark" type="text" placeholder="علامة مميزة" class="w-full rounded-xl border border-gold/40 bg-cream/40 px-3 py-2 text-sm outline-none" />
+            </div>
+            <button type="submit" class="w-full bg-gold hover:bg-gold-hover text-charcoal font-black text-sm py-2.5 rounded-xl cursor-pointer">
+              حفظ العنوان الجديد
+            </button>
+          </form>
+        </div>
+      </div>
+
+      <!-- LEFT PANEL (40%, #6B141A - Second in RTL flex-row = visual Left!) -->
+      <div class="w-full lg:w-[40%] bg-primary text-white flex flex-col justify-between relative overflow-hidden">
+        <div class="relative h-48 sm:h-56 lg:h-64 w-full overflow-hidden border-b border-gold/30">
+          <img
+            src="images/auth/auth-banner.jpg"
+            alt="ضيافة قصر المندي والمشويات"
+            data-dish-name="ضيافة قصر المندي الملكية"
+            data-fallback-sub="أصالة المندي والفحم البلدي"
+            onerror="window.handleImageError(this)"
+            class="w-full h-full object-cover"
+          />
+          <div class="pointer-events-none absolute inset-0 bg-gradient-to-t from-primary via-primary/35 to-transparent"></div>
+          <div class="absolute bottom-4 right-5 left-5">
+            <span class="inline-block bg-gold text-charcoal text-[11px] font-black px-3 py-0.5 rounded-full mb-1">عضوية قصر المندي</span>
+            <h3 class="text-xl font-black text-white">مزايا حسابك الخاص</h3>
+          </div>
+        </div>
+
+        <div class="p-6 sm:p-7 space-y-4 flex-1 flex flex-col justify-center">
+          <ul class="space-y-3.5 text-sm font-tajawal">
+            <li class="flex items-start gap-3">
+              <span class="w-7 h-7 rounded-lg bg-gold/20 text-gold flex items-center justify-center shrink-0 mt-0.5">
+                <i data-lucide="map-pin" class="w-4 h-4"></i>
+              </span>
+              <span>حفظ عدة عناوين (المنزل، العمل) مع الدور والشقة والعلامة المميزة.</span>
+            </li>
+            <li class="flex items-start gap-3">
+              <span class="w-7 h-7 rounded-lg bg-gold/20 text-gold flex items-center justify-center shrink-0 mt-0.5">
+                <i data-lucide="radar" class="w-4 h-4"></i>
+              </span>
+              <span>تتبع حي ومباشر لحالة الشواية والتغليف الحراري والمندوب.</span>
+            </li>
+            <li class="flex items-start gap-3">
+              <span class="w-7 h-7 rounded-lg bg-gold/20 text-gold flex items-center justify-center shrink-0 mt-0.5">
+                <i data-lucide="scale" class="w-4 h-4"></i>
+              </span>
+              <span>سلة ذكية تحفظ أوزانك المفضلة بالثُمن والربع والجرام تلقائياً.</span>
+            </li>
+          </ul>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- Toast Notification Container -->
+  <div id="toast-container" class="fixed bottom-5 right-5 z-50 flex flex-col gap-2.5 max-w-sm pointer-events-none" aria-live="polite"></div>
+
+  <!-- Application Script -->
+  <script src="app.js" defer></script>
+</body>
+</html>

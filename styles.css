@@ -1,0 +1,192 @@
+/* ==========================================================================
+   قصر المندي (Qasr El Mandi) - Custom Styles & Arabesque Theme
+   ========================================================================== */
+
+:root {
+  --color-primary: #6B141A;
+  --color-primary-dark: #4E0D12;
+  --color-gold: #C59B38;
+  --color-gold-hover: #B0872A;
+  --color-cream: #FAF6F0;
+  --color-charcoal: #221A17;
+  --color-muted: #6E625D;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: 'Cairo', 'Tajawal', sans-serif;
+  background-color: var(--color-cream);
+  color: var(--color-charcoal);
+  overflow-x: hidden;
+}
+
+/* Subtle low-opacity SVG Islamic geometric arabesque pattern on Cream */
+.arabesque-bg {
+  background-color: var(--color-cream);
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='96' height='96' viewBox='0 0 96 96'%3E%3Cg fill='none' stroke='%23C59B38' stroke-width='1' stroke-opacity='0.14'%3E%3Cpath d='M48 4L60 28L84 28L66 44L72 68L48 54L24 68L30 44L12 28L36 28Z'/%3E%3Ccircle cx='48' cy='48' r='20' stroke-opacity='0.10'/%3E%3Cpath d='M0 48L24 24M96 48L72 24M0 48L24 72M96 48L72 72M48 0L24 24M48 0L72 24M48 96L24 72M48 96L72 72' stroke-opacity='0.09'/%3E%3C/g%3E%3C/svg%3E");
+  background-size: 96px 96px;
+}
+
+/* Subtle arabesque overlay for Burgundy sections */
+.arabesque-burgundy {
+  background-color: var(--color-primary);
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='100' height='100' viewBox='0 0 100 100'%3E%3Cg fill='none' stroke='%23C59B38' stroke-width='0.9' stroke-opacity='0.12'%3E%3Cpolygon points='50,8 62,38 92,38 68,56 78,88 50,68 22,88 32,56 8,38 38,38'/%3E%3Ccircle cx='50' cy='50' r='36' stroke-opacity='0.07'/%3E%3C/g%3E%3C/svg%3E");
+  background-size: 100px 100px;
+}
+
+/* Custom Scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: #f1e9dc;
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(107, 20, 26, 0.45);
+  border-radius: 9999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--color-primary);
+}
+
+/* Glowing Gold Pulse Flame for Active Grill Tracker Step */
+@keyframes goldFlamePulse {
+  0%, 100% {
+    box-shadow: 0 0 0 0 rgba(197, 155, 56, 0.65), 0 0 18px rgba(197, 155, 56, 0.45);
+    transform: scale(1);
+  }
+  50% {
+    box-shadow: 0 0 0 10px rgba(197, 155, 56, 0), 0 0 28px rgba(197, 155, 56, 0.75);
+    transform: scale(1.06);
+  }
+}
+
+.tracker-flame-active {
+  animation: goldFlamePulse 2s ease-in-out infinite;
+}
+
+@keyframes flameFlicker {
+  0%, 100% {
+    transform: translateY(0) scale(1);
+  }
+  50% {
+    transform: translateY(-2px) scale(1.08);
+  }
+}
+
+.flame-icon-flicker {
+  animation: flameFlicker 1.3s ease-in-out infinite;
+}
+
+/* Cart badge pop animation */
+@keyframes badgeBump {
+  0% { transform: scale(1); }
+  45% { transform: scale(1.3); }
+  100% { transform: scale(1); }
+}
+
+.badge-bump {
+  animation: badgeBump 0.32s ease-out;
+}
+
+/* Toast entrance */
+@keyframes toastSlideIn {
+  from {
+    opacity: 0;
+    transform: translateY(16px) scale(0.97);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+.toast-item {
+  animation: toastSlideIn 0.25s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+/* Branded Fallback Card for missing local images */
+.brand-image-fallback {
+  background: linear-gradient(145deg, #6B141A 0%, #4E0D12 65%, #37080B 100%);
+  position: relative;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 1rem;
+  color: #FAF6F0;
+  border: 1px solid rgba(197, 155, 56, 0.38);
+}
+
+.brand-image-fallback::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='64' height='64' viewBox='0 0 64 64'%3E%3Cpath d='M32 6L40 24L58 24L44 36L49 54L32 43L15 54L20 36L6 24L24 24Z' fill='none' stroke='%23C59B38' stroke-opacity='0.14' stroke-width='1'/%3E%3C/svg%3E");
+  background-size: 64px 64px;
+  pointer-events: none;
+}
+
+/* Category & Weight Pill Active States */
+.weight-pill {
+  transition: all 0.18s ease;
+}
+
+.weight-pill.active {
+  background-color: var(--color-gold);
+  color: var(--color-charcoal);
+  border-color: var(--color-gold);
+  font-weight: 800;
+  box-shadow: 0 4px 12px rgba(197, 155, 56, 0.28);
+}
+
+.category-tab {
+  transition: all 0.2s ease;
+}
+
+.category-tab.active {
+  background-color: var(--color-primary);
+  color: #FFFFFF;
+  border-color: var(--color-primary);
+  box-shadow: 0 6px 16px rgba(107, 20, 26, 0.24);
+}
+
+/* Smooth Drawer & Modal Transitions */
+.cart-drawer-panel {
+  transition: transform 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.cart-drawer-closed {
+  transform: translateX(-100%);
+}
+
+.cart-drawer-open {
+  transform: translateX(0);
+}
+
+.mobile-drawer-panel {
+  transition: transform 0.28s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.mobile-drawer-closed {
+  transform: translateX(100%);
+}
+
+.mobile-drawer-open {
+  transform: translateX(0);
+}
+
+/* Focus ring accessibility */
+:focus-visible {
+  outline: 2px solid var(--color-gold);
+  outline-offset: 2px;
+}
